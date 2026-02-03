@@ -49,7 +49,7 @@ app.use(express.static(path.join(__dirname,"/public")));
 
 const store=MongoStore.create({
     mongoUrl:dbUrl,
-    crypto:{secret:process.env.SECRET
+    crypto:{secret:process.env.SECRET,
 
     },
     touchAfter:24*3600,
@@ -112,6 +112,10 @@ app.use((req,res,next)=>{
 //    res.send(registeredUser);
 // });
 
+
+app.get("/",(req,res)=>{
+    res.redirect("/listings");
+});
 
 app.use("/listings",listings);
 app.use("/listings/:id/reviews",reviews);
@@ -238,6 +242,7 @@ app.use((err,req,res,next)=>{
     res.status(500).send(err.message || "Something went wrong");
 });
 
-app.listen(8080,()=>{
-console.log("server is listening in port 8080");
+const PORT = process.env.PORT || 8080;
+app.listen(PORT,()=>{
+console.log("server is listening in port " + PORT);
 });
